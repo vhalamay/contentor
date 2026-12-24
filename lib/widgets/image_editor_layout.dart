@@ -11,12 +11,14 @@ class ImageEditorLayout extends StatelessWidget {
   const ImageEditorLayout({
     super.key, required this.controller, required this.dialogues,
     required this.onChoose, required this.onExport,
+    required this.onSettings,
   });
 
   final ImageEditorController controller;
   final DialogueController dialogues;
   final VoidCallback onChoose;
   final VoidCallback onExport;
+  final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,8 @@ class ImageEditorLayout extends StatelessWidget {
               child: ImagePreview(
                 image: controller.image?.image,
                 sigma: controller.sigma,
-                caption: controller.caption,
+                caption: dialogues.selected == null
+                    ? controller.previewCaption : controller.caption,
                 dialogues: dialogues,
                 enabled: controller.image != null && !controller.isBusy,
               ),
@@ -44,6 +47,7 @@ class ImageEditorLayout extends StatelessWidget {
             child: ImageEditorContent(
               controller: controller, dialogues: dialogues,
               onChoose: onChoose, onExport: onExport,
+              onSettings: onSettings,
             ),
           ),
         ),

@@ -8,4 +8,5 @@ const watermarkTextStyle = TextStyle(
   color: Color(0xE6FFFFFF),
   shadows: [Shadow(color: Color(0xAA000000), blurRadius: 4, offset: Offset(1, 1))],
 );
-const double watermarkInset = 16;
+const double watermarkBottomInset = 15;
+const double watermarkRightInset = 5;

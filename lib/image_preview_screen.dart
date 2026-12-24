@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'image_editor_controller.dart';
 import 'dialogue/dialogue_controller.dart';
 import 'image_selection.dart';
+import 'settings_screen.dart';
 import 'widgets/image_editor_layout.dart';
 
 class ImagePreviewScreen extends StatefulWidget {
@@ -50,6 +51,9 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
           builder: (context, child) => ImageEditorLayout(
             controller: _controller,
             dialogues: _dialogues,
+            onSettings: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+            ),
             onChoose: () => _perform(_controller.chooseImage),
             onExport: () => _perform(
               () => _controller.exportImage(dialogues: _dialogues.items),

@@ -19,8 +19,11 @@ void paintPolaroid(ui.Canvas canvas, ui.Image image, double sigma, {
     ),
     ui.Paint()..color = const ui.Color(0xFFFFFFFF),
   );
+  canvas.save();
+  canvas.translate(0, polaroidPhotoOffset(caption));
   paintProcessedImage(canvas, image, sigma, destination: polaroidImageRect);
   paintDialogues(canvas, dialogues);
   paintPolaroidPhotoBorder(canvas);
+  canvas.restore();
   paintPolaroidCaption(canvas, caption);
 }

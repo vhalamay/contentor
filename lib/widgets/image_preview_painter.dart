@@ -20,9 +20,12 @@ class ImagePreviewPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.clipRect(Offset.zero & size);
+    canvas.save();
+    canvas.translate(0, polaroidPhotoOffset(caption));
     paintDialogues(canvas, dialogues);
     if (selected != null) paintGrid(canvas, selected!);
     paintPolaroidPhotoBorder(canvas);
+    canvas.restore();
     paintPolaroidCaption(canvas, caption);
     canvas.restore();
   }

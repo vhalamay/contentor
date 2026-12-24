@@ -5,6 +5,8 @@ import 'caption_settings.dart';
 
 export 'caption_settings.dart';
 
+const double _captionPhotoGap = 10;
+
 const polaroidCaptionStyle = TextStyle(
   fontFamily: 'NotoSans',
   fontSize: defaultCaptionFontSize,
@@ -32,27 +34,30 @@ int polaroidHeightFor(CaptionSettings caption) {
   final painter = layoutPolaroidCaption(caption);
   try {
     final height = caption.inkBounds?.height ?? painter.height;
-    return (polaroidImageRect.bottom + polaroidTopBorder * 2 + height).ceil();
+    return (polaroidImageRect.bottom + polaroidTopBorder + _captionPhotoGap + height).ceil();
   } finally {
     painter.dispose();
   }
 }
 
+double polaroidPhotoOffset(CaptionSettings caption) =>
+    polaroidHeightFor(caption) - polaroidImageRect.bottom - polaroidTopBorder;
+
 void paintPolaroidCaption(Canvas canvas, CaptionSettings caption) {
   if (caption.text.trim().isEmpty) return;
   final painter = layoutPolaroidCaption(caption);
   final bounds = caption.inkBounds ?? (Offset.zero & painter.size);
-  final footer = Rect.fromLTRB(
-    polaroidImageRect.left, polaroidImageRect.bottom,
-    polaroidImageRect.right, polaroidHeightFor(caption).toDouble(),
+  final header = Rect.fromLTRB(
+    polaroidImageRect.left, 0,
+    polaroidImageRect.right, polaroidImageRect.top + polaroidPhotoOffset(caption),
   );
   try {
     canvas.save();
-    canvas.clipRect(footer);
+    canvas.clipRect(header);
     painter.paint(canvas, Offset(
       caption.alignment == CaptionAlignment.center
-          ? footer.center.dx - bounds.center.dx : footer.left - bounds.left,
-      footer.top + polaroidTopBorder - bounds.top,
+          ? header.center.dx - bounds.center.dx : header.left - bounds.left,
+      header.top + polaroidTopBorder - bounds.top,
     ));
     canvas.restore();
   } finally {

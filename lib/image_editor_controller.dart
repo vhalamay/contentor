@@ -19,11 +19,19 @@ class ImageEditorController extends ChangeNotifier {
   bool isExporting = false;
   double blurIntensity = 0;
   final CaptionController captionEditor = CaptionController();
+  CaptionSettings? _captionDraft;
   bool _disposed = false;
 
   bool get isBusy => isLoading || isExporting;
   double get sigma => blurIntensity;
   CaptionSettings get caption => captionEditor.value;
+  CaptionSettings get previewCaption => _captionDraft ?? caption;
+
+  void previewCaptionDraft(CaptionSettings? value) {
+    if (_disposed || identical(_captionDraft, value)) return;
+    _captionDraft = value;
+    notifyListeners();
+  }
 
   Future<void> setCaption(CaptionSettings value) => captionEditor.update(value, enabled: !isBusy);
 

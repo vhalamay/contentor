@@ -24,7 +24,7 @@ class DialogueCanvas extends StatelessWidget {
   final CaptionSettings caption;
 
   void _handleTap(TapUpDetails details) {
-    final point = details.localPosition;
+    final point = details.localPosition - Offset(0, polaroidPhotoOffset(caption));
     if (!polaroidImageRect.contains(point)) return;
     if (controller.selected == null) {
       controller.select(hitDialogue(point, controller.items));
@@ -52,12 +52,12 @@ class DialogueCanvas extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 Positioned.fromRect(
-                  rect: polaroidImageRect,
+                  rect: polaroidImageRect.shift(Offset(0, polaroidPhotoOffset(caption))),
                   child: PolaroidPhoto(image: image, sigma: sigma),
                 ),
                 CustomPaint(
                   painter: ImagePreviewPainter(
-                    dialogues: controller.items, selected: controller.selected,
+                    dialogues: controller.previewItems, selected: controller.selected,
                     caption: caption,
                   ),
                 ),
