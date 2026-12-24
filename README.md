@@ -6,7 +6,7 @@ The editor divides its available area equally between preview and settings. Port
 
 Choose a PNG, JPG, JPEG, or WebP image to preview it in a white Polaroid frame. The canvas is 1080 px wide, with a centered crop inside a 1020 × 1020 px illustration area. White borders measure 30 px on the left and right and 40 px above. The Caption input is optional: an empty or whitespace-only caption gives a 40 px bottom border and a 1080 × 1100 px canvas. A nonempty caption wraps naturally, is left-aligned, and has 40 px padding above and below; the canvas height grows to fit. Original image bytes are held in memory for the current session. Choosing another image replaces the preview; cancellation or a loading error preserves the previous image.
 
-Choose a blur button: **No blur**, **Blur 25**, **Blur 50**, **Blur 75**, or **Blur 100**. No blur restores the original image. The preview updates immediately; the original bytes remain unchanged.
+Choose a blur button: **No blur**, **20**, **40**, or **60**. No blur restores the original image. The preview updates immediately; the original bytes remain unchanged.
 
 Caption has three font-size buttons: 60, 72 (default), and 84. Left (default) and center alignment buttons apply to both preview and PNG export. The footer height follows text wrapping, with 40 px padding above and below the caption.
 

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../editor_spacing.dart';
+
 class EditorSettingsPane extends StatefulWidget {
   const EditorSettingsPane({
     super.key, required this.child, required this.vertical,
@@ -34,7 +36,7 @@ class _EditorSettingsPaneState extends State<EditorSettingsPane> {
         controller: _scroll,
         child: SingleChildScrollView(
           controller: _scroll,
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(editorPadding),
           child: widget.child,
         ),
       ),

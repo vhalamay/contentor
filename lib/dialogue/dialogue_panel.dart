@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../editor_spacing.dart';
+
 import 'dialogue_controller.dart';
 import 'dialogue_editor.dart';
 
@@ -14,16 +16,15 @@ class DialoguePanel extends StatelessWidget {
     final selected = controller.selected;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: editorSpacing,
       children: [
-        const SizedBox(height: 24),
         OutlinedButton.icon(
           onPressed: enabled ? controller.add : null,
           icon: const Icon(Icons.add_comment_outlined),
           label: const Text('Add Dialogue'),
         ),
         if (controller.items.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Wrap(spacing: 8, runSpacing: 8, children: [
+          Wrap(spacing: editorSpacing, runSpacing: editorSpacing, children: [
             for (final item in controller.items)
               InputChip(
                 label: ConstrainedBox(
@@ -41,9 +42,7 @@ class DialoguePanel extends StatelessWidget {
           ]),
         ],
         if (selected != null) ...[
-          const SizedBox(height: 12),
           const Text('Tap a grid cell on the image to position this dialogue.'),
-          const SizedBox(height: 12),
           if (!selected.isHandle) ExcludeFocus(
             excluding: !enabled,
             child: IgnorePointer(
@@ -63,3 +62,4 @@ class DialoguePanel extends StatelessWidget {
     );
   }
 }
+

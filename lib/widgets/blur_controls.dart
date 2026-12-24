@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../blur_settings.dart';
+import '../editor_spacing.dart';
 
 class BlurControls extends StatelessWidget {
   const BlurControls({
@@ -12,8 +13,8 @@ class BlurControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Wrap(
-    spacing: 8,
-    runSpacing: 8,
+    spacing: editorSpacing,
+    runSpacing: editorSpacing,
     children: [
       for (final preset in blurPresets.entries)
         ChoiceChip(

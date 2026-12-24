@@ -44,7 +44,6 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Contentor')),
       body: SafeArea(
         child: ListenableBuilder(
           listenable: Listenable.merge([_controller, _dialogues]),

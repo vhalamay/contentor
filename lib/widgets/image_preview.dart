@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../polaroid_layout.dart';
 import '../polaroid_caption.dart';
+import '../editor_spacing.dart';
 import '../dialogue/dialogue_controller.dart';
 import 'dialogue_canvas.dart';
 
@@ -32,7 +33,7 @@ class ImagePreview extends StatelessWidget {
           border: Border.all(color: colors.outlineVariant),
         ),
         child: Padding(
-          padding: image == null ? const EdgeInsets.all(16) : EdgeInsets.zero,
+          padding: image == null ? const EdgeInsets.all(editorPadding) : EdgeInsets.zero,
           child: image == null
               ? const _Placeholder()
               : Semantics(
@@ -60,13 +61,13 @@ class _Placeholder extends StatelessWidget {
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        spacing: editorSpacing,
         children: [
           Icon(
             Icons.add_photo_alternate_outlined,
             size: 48,
             color: Theme.of(context).colorScheme.primary,
           ),
-          const SizedBox(height: 16),
           const Text('Your image will appear here', textAlign: TextAlign.center),
         ],
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../dialogue/dialogue_controller.dart';
 import '../image_editor_controller.dart';
+import '../editor_spacing.dart';
 import 'editor_settings_pane.dart';
 import 'image_editor_content.dart';
 import 'image_preview.dart';
@@ -25,7 +26,7 @@ class ImageEditorLayout extends StatelessWidget {
       children: [
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(editorPadding),
             child: Center(
               child: ImagePreview(
                 image: controller.image?.image,

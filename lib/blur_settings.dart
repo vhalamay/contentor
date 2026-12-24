@@ -1,9 +1,8 @@
-const double maxBlurIntensity = 100;
+const double maxBlurIntensity = 60;
 
 const blurPresets = <String, double>{
   'No blur': 0,
-  'Blur 25': 25,
-  'Blur 50': 50,
-  'Blur 75': 75,
-  'Blur 100': maxBlurIntensity,
+  '20': 20,
+  '40': 40,
+  '60': maxBlurIntensity,
 };

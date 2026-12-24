@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../editor_spacing.dart';
+
 import '../caption_settings.dart';
 
 class CaptionControls extends StatelessWidget {
@@ -14,6 +16,7 @@ class CaptionControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: editorSpacing,
     children: [
       TextFormField(
         initialValue: value.text,
@@ -25,28 +28,29 @@ class CaptionControls extends StatelessWidget {
         ),
         onChanged: (text) => onChanged(value.copyWith(text: text)),
       ),
-      const SizedBox(height: 8),
       Wrap(
-        spacing: 8, runSpacing: 8,
+        spacing: editorSpacing, runSpacing: editorSpacing,
         children: [
           for (final size in captionFontSizes)
             ChoiceChip(
               label: Text(size.toInt().toString()),
+              showCheckmark: false,
               selected: value.fontSize == size,
               onSelected: enabled
                   ? (_) => onChanged(value.copyWith(fontSize: size)) : null,
             ),
-        ],
-      ),
-      const SizedBox(height: 8),
-      Wrap(
-        spacing: 8,
-        children: [
           for (final alignment in CaptionAlignment.values)
             ChoiceChip(
-              label: Text(alignment == CaptionAlignment.left ? 'Зліва' : 'По центру'),
-              avatar: Icon(alignment == CaptionAlignment.left
-                  ? Icons.format_align_left : Icons.format_align_center, size: 18),
+              label: Icon(
+                alignment == CaptionAlignment.left
+                    ? Icons.format_align_left : Icons.format_align_center,
+                size: 18,
+                semanticLabel: alignment == CaptionAlignment.left
+                    ? 'Align left' : 'Align center',
+              ),
+              showCheckmark: false,
+              tooltip: alignment == CaptionAlignment.left
+                  ? 'Align left' : 'Align center',
               selected: value.alignment == alignment,
               onSelected: enabled
                   ? (_) => onChanged(value.copyWith(alignment: alignment)) : null,
@@ -56,3 +60,4 @@ class CaptionControls extends StatelessWidget {
     ],
   );
 }
+
